@@ -1,0 +1,12 @@
+{
+  "select_mode": "cds",
+  "workers": 16,
+  "mafft_threads": 1,
+  "num_taxa": 155,
+  "alignment_tool": "mafft",
+  "total_seconds": 113.47534060291946,
+  "alignment_seconds": 110.39197342842817,
+  "regions_attempted": 80,
+  "regions_aligned": 80,
+  "timestamp_utc": "2026-11-10T03:54:16.573194+00:00"
+}

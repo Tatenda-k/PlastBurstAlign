@@ -1,0 +1,274 @@
+2026-11-09 21:52:27 [INFO] parsing GenBank flatfiles and extracting their sequence annotations using 8 processes
+2026-11-09 21:52:27 [INFO]  parsing MG874804.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_036810.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_020320.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034869.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034873.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_036965.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_036832.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023107.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034896.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034825.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034326.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034851.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023108.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034322.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034890.gb
+2026-11-09 21:52:27 [INFO]  parsing KT988070.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034648.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023113.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034823.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034849.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034818.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034323.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034888.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034881.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034872.gb
+2026-11-09 21:52:27 [INFO]  parsing KY965816.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_028027.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034898.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_030783.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034320.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034828.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_032056.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034812.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034321.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023111.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_028005.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_027434.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034856.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034855.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034817.gb
+2026-11-09 21:52:27 [INFO]  parsing KY045817.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034901.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034895.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034877.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034815.gb
+2026-11-09 21:52:27 [INFO]  parsing KM360047.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034848.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_035875.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_035884.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_031853.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034831.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034879.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034860.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034886.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034814.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_031815.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_031399.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034861.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034882.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034324.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_020092.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034826.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034811.gb
+2026-11-09 21:52:27 [INFO]  parsing MG913594.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_027113.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023109.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023833.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_031396.gb
+2026-11-09 21:52:27 [INFO]  parsing KU360270.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_036966.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_023112.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_036833.gb
+2026-11-09 21:52:27 [INFO]  parsing KX063946.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034897.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034887.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_034871.gb
+2026-11-09 21:52:27 [INFO]  parsing NC_010601.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_036831.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034892.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_030772.gb
+2026-11-09 21:52:28 [INFO]  parsing KU295560.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_028006.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034832.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034884.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_007578.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_032057.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034864.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034893.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034866.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034870.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034827.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034899.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_020607.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034829.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034327.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034867.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_036967.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_023114.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_030173.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034857.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034858.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034852.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034863.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_015543.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034862.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034821.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034820.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034850.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_024286.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034830.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034902.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034325.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034894.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034853.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_031395.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_031400.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034813.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034903.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034868.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034328.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034889.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034891.gb
+2026-11-09 21:52:28 [INFO]  parsing KX085421.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034816.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_036504.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034847.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_031833.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_023110.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034824.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034996.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_030785.gb
+2026-11-09 21:52:28 [INFO]  parsing KX499523.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034822.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034885.gb
+2026-11-09 21:52:28 [INFO]  parsing KP299293.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034875.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_027835.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034876.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034865.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_007977.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034900.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_025910.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034859.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034880.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034810.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034874.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_031816.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034883.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_030275.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034683.gb
+2026-11-09 21:52:28 [INFO]  parsing MG874805.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_031898.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034854.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034819.gb
+2026-11-09 21:52:28 [INFO]  parsing NC_034878.gb
+2026-11-09 21:52:29 [INFO] cleaning extracted sequence annotations
+2026-11-09 21:52:29 [INFO]   removing annotations that occur in fewer than 5 taxa
+2026-11-09 21:52:29 [INFO]   removing annotations whose longest sequence is shorter than 6 bp
+2026-11-09 21:52:29 [INFO]     removing aptI for not reaching the minimum number of taxa defined
+2026-11-09 21:52:29 [INFO]     removing cplP for not reaching the minimum number of taxa defined
+2026-11-09 21:52:29 [INFO]     removing pbsC for not reaching the minimum number of taxa defined
+2026-11-09 21:52:29 [INFO]     removing psi_psbT for not reaching the minimum number of taxa defined
+2026-11-09 21:52:29 [INFO]     removing psbG for not reaching the minimum number of taxa defined
+2026-11-09 21:52:29 [INFO] found MAFFT in system PATH
+2026-11-09 21:52:29 [INFO] configured MAFFT with executable: mafft
+2026-11-09 21:52:29 [INFO] saving individual regions as unaligned nucleotide matrices
+2026-11-09 21:52:29 [INFO] conducting the alignment of extracted sequences
+2026-11-09 21:52:29 [INFO]  conducting multiple sequence alignments based on protein sequence data, followed by back-translation to nucleotides using 8 threads
+2026-11-09 21:52:29 [INFO]      successfully aligned prot_petN.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:30 [INFO]      successfully aligned prot_psbM.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:30 [INFO]      successfully aligned prot_psbI.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:30 [INFO]      successfully aligned prot_psbK.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:31 [INFO]      successfully aligned prot_rps16.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:33 [INFO]      successfully aligned prot_atpH.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:33 [INFO]      successfully aligned prot_rpoB.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:37 [INFO]      successfully aligned prot_rpoC2.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:38 [INFO]      successfully aligned prot_rps2.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:39 [INFO]      successfully aligned prot_atpI.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:39 [INFO]      successfully aligned prot_atpF.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:40 [INFO]      successfully aligned prot_psbZ.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:42 [INFO]      successfully aligned prot_rps14.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:47 [INFO]      successfully aligned prot_psbA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:53 [INFO]      successfully aligned prot_ycf3.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:55 [INFO]      successfully aligned prot_psbD.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:59 [INFO]      successfully aligned prot_ndhJ.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:52:59 [INFO]      successfully aligned prot_rps4.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:02 [INFO]      successfully aligned prot_ndhC.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:05 [INFO]      successfully aligned prot_atpE.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:07 [INFO]      successfully aligned prot_matK.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:07 [INFO]      successfully aligned prot_ndhK.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:09 [INFO]      successfully aligned prot_atpA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:09 [INFO]      successfully aligned prot_psbC.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:10 [INFO]      successfully aligned prot_psaI.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:15 [INFO]      successfully aligned prot_ycf4.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:20 [INFO]      successfully aligned prot_cemA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:20 [INFO]      successfully aligned prot_psbJ.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:21 [INFO]      successfully aligned prot_psbL.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:22 [INFO]      successfully aligned prot_psbF.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:24 [INFO]      successfully aligned prot_psbE.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:24 [INFO]      successfully aligned prot_petL.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:25 [INFO]      successfully aligned prot_petG.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:26 [INFO]      successfully aligned prot_psaJ.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:27 [INFO]      successfully aligned prot_rpl33.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:29 [INFO]      successfully aligned prot_rps18.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:30 [INFO]      successfully aligned prot_petA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:32 [INFO]      successfully aligned prot_rpl20.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:35 [INFO]      successfully aligned prot_rpoC1.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:36 [INFO]      successfully aligned prot_psbT.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:36 [INFO]      successfully aligned prot_psbN.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:37 [INFO]      successfully aligned prot_clpP.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:38 [INFO]      successfully aligned prot_psbH.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:39 [INFO]      successfully aligned prot_rbcL.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:41 [INFO]      successfully aligned prot_atpB.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:42 [INFO]      successfully aligned prot_accD.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:42 [INFO]      successfully aligned prot_rpl36.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:43 [INFO]      successfully aligned prot_petD.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:44 [INFO]      successfully aligned prot_infA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:44 [INFO]      successfully aligned prot_rps11.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:44 [INFO]      successfully aligned prot_petB.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:47 [INFO]      successfully aligned prot_rps8.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:47 [INFO]      successfully aligned prot_rpl14.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:48 [INFO]      successfully aligned prot_rpl16.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:49 [INFO]      successfully aligned prot_rps19.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:51 [INFO]      successfully aligned prot_rpl23.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:52 [INFO]      successfully aligned prot_rps3.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:52 [INFO]      successfully aligned prot_rpl22.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:52 [INFO]      successfully aligned prot_psaB.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:53 [INFO]      successfully aligned prot_ycf15.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:56 [INFO]      successfully aligned prot_rps7.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:57 [INFO]      successfully aligned prot_rpoA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:57 [INFO]      successfully aligned prot_psaA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:53:58 [INFO]      successfully aligned prot_rps15.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:00 [INFO]      successfully aligned prot_rpl2.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:03 [INFO]      successfully aligned prot_ndhI.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:04 [INFO]      successfully aligned prot_ycf2.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:05 [INFO]      successfully aligned prot_ndhG.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:05 [INFO]      successfully aligned prot_ndhE.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:06 [INFO]      successfully aligned prot_psaC.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:07 [INFO]      successfully aligned prot_rpl32.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:07 [INFO]      successfully aligned prot_psbB.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:07 [INFO]      successfully aligned prot_lhbA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:09 [INFO]      successfully aligned prot_ycf1.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:18 [INFO]      successfully aligned prot_ndhA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:19 [INFO]      successfully aligned prot_ndhH.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:21 [INFO]      successfully aligned prot_ccsA.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:27 [INFO]      successfully aligned prot_ndhB.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:54:39 [INFO]      successfully aligned prot_ndhD.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:55:10 [INFO]      successfully aligned prot_ndhF.unalign.fasta using MAFFT with 1 threads
+2026-11-09 21:55:10 [INFO] stage `align` completed in 161.45 seconds
+2026-11-09 21:55:10 [INFO] converting all successful alignments to NEXUS format using 8 threads
+	Command being timed: "python -m plastburstalign -i benchmark_YangEtAl2022_Asteraceae -o results_sweep/cds_n8_rep2 -s cds -a mafft -t 5 -l 6 -n 8"
+	User time (seconds): 928.77
+	System time (seconds): 13.80
+	Percent of CPU this job got: 571%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:44.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 138516
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 101
+	Minor (reclaiming a frame) page faults: 2792949
+	Voluntary context switches: 32458
+	Involuntary context switches: 28542
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 231456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

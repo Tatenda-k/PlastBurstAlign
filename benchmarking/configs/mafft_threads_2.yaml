@@ -1,0 +1,8 @@
+# Gives each MAFFT call 2 threads (Type 2, intra-alignment parallelism), on top of
+# whatever task-level worker count (-n) the job also requests (Type 1). Used by
+# run_hybrid.sh to test combining both kinds of parallelism, per UserParametersScript's
+# --config flag: alignment_tool_config reaches alignment_tools.py's MAFFT._get_tool_params
+# untouched by the CLI, since no --numthreads-style flag sets it. Without this file every
+# MAFFT call gets --thread 1 regardless of -n (see alignment_tools.py:146).
+alignment_tool_config:
+  threads: 2

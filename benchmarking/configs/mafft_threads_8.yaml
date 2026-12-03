@@ -1,0 +1,3 @@
+# Eight threads per MAFFT alignment for the fixed 16-CPU hybrid sweep.
+alignment_tool_config:
+  threads: 8

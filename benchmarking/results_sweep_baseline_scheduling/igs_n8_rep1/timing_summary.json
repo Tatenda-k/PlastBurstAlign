@@ -1,0 +1,12 @@
+{
+  "select_mode": "igs",
+  "workers": 8,
+  "mafft_threads": 1,
+  "num_taxa": 155,
+  "alignment_tool": "mafft",
+  "total_seconds": 337.5494910515845,
+  "alignment_seconds": 334.34834371786565,
+  "regions_attempted": 125,
+  "regions_aligned": 125,
+  "timestamp_utc": "2026-11-10T13:57:09.585223+00:00"
+}

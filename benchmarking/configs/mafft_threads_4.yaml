@@ -1,0 +1,5 @@
+# Same as mafft_threads_2.yaml but at 4 threads per MAFFT call, to see whether the
+# combined-parallelism cost (thread overrun, memory growth) scales with the per-call
+# thread count or is roughly fixed once any combination is in effect.
+alignment_tool_config:
+  threads: 4
