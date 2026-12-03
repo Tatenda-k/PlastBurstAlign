@@ -9,8 +9,7 @@ import tarfile
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed
 from io import StringIO
-import time 
-from typing import List, Callable, Tuple, Mapping, Optional, Dict, Any
+from typing import List, Callable, Tuple, Mapping, Optional, Dict, Any, Set
 import requests
 from Bio import SeqIO, Nexus, AlignIO
 from Bio.SeqRecord import SeqRecord
@@ -63,6 +62,10 @@ class AlignmentCoordination:
         self.success_list = []
         self._unaligned_saved = False
         self._aligned_saved = False
+        # Regions that produced a non-empty aligned nucleotide matrix. Compared against
+        # the number of regions attempted, this is the per-run correctness check: a run
+        # that is fast because it dropped a region is not a faster run.
+        self.region_aligned_ok: Set[str] = set()
 
         # Create the appropriate alignment tool
         tool_name = (user_params or {}).get("alignment_tool", "mafft") or "mafft"
@@ -141,6 +144,7 @@ class AlignmentCoordination:
             self.aligner.align(out_fn_unalign_nucl, out_fn_aligned_nucl)
             # Report whether the aligner produced output
             if os.path.exists(out_fn_aligned_nucl) and os.path.getsize(out_fn_aligned_nucl) > 0:
+                self.region_aligned_ok.add(k)
                 log.debug(f"Alignment successful for `{k}` -> {out_fn_aligned_nucl}")
             else:
                 log.warning(f"Alignment for `{k}` produced no output: {out_fn_aligned_nucl}")
@@ -201,6 +205,7 @@ class AlignmentCoordination:
                 translator.backtranslate()
                 # Report whether back-translation produced nucleotide alignment
                 if os.path.exists(out_fn_aligned_nucl) and os.path.getsize(out_fn_aligned_nucl) > 0:
+                    self.region_aligned_ok.add(k)
                     log.debug(f"Back-translation successful for `{k}` -> {out_fn_aligned_nucl}")
                 else:
                     log.warning(f"Back-translation produced no output for `{k}`: {out_fn_aligned_nucl}")
@@ -231,10 +236,19 @@ class AlignmentCoordination:
         For each region in the plastid data, the sequences are aligned and saved to file in FASTA and NEXUS format
         in the path specified by `user_params.out_dir`.
         """
-        
+
         if not self._aligned_saved:
             self.perform_MSA()
 
+        self.convert_all_MSAs()
+
+    def convert_all_MSAs(self):
+        """
+        Convert every successfully aligned FASTA matrix to NEXUS format, in parallel.
+
+        Split out from `perform_MSAs` so the alignment stage and the format-conversion stage
+        can be timed and invoked separately.
+        """
         # log.info(
         #     f"collecting all successful alignments using {self.user_params.get('num_threads')} processes"
         # )
@@ -256,7 +270,7 @@ class AlignmentCoordination:
                 if len(success_list) > 0:
                     self.success_list.extend(success_list)
 
-   
+
     def convert_MSAs(self, msa_list: List[str]) -> List[Tuple[str, str]]:
         """Convert each region's aligned FASTA file to NEXUS format and collect successful conversions."""
         def _convert_FASTA_to_NEXUS(msa_name: str) -> Optional[str]:
