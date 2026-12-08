@@ -28,3 +28,19 @@ def split_list(input_list: List, num_lists: int) -> List[List]:
     # create the final list, including the division remainder number of elements
     nested_list.append(input_list[(num_lists - 1) * list_len:])
     return nested_list
+
+
+def deal_list(input_list: List, num_lists: int) -> List[List]:
+    """
+    From a source list, deals elements round-robin into the specified number of inner lists
+    Args:
+        input_list: List of objects, ideally pre-sorted by descending cost.
+        num_lists: Number of lists to create.
+
+    Returns: List of lists.
+
+    """
+    nested_list = [[] for _ in range(num_lists)]
+    for index, item in enumerate(input_list):
+        nested_list[index % num_lists].append(item)
+    return nested_list

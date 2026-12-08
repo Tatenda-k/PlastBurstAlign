@@ -8,6 +8,7 @@ from Bio.SeqFeature import FeatureLocation, CompoundLocation, SeqFeature
 from copy import deepcopy
 import multiprocessing
 import os
+import time
 
 # Package imports
 from .seqfeature_ops import (PlastidData, PlastidDict, IntergenicDict,
@@ -38,6 +39,8 @@ class ExtractAndCollect:
         self.include_trna = user_params.get("include_trna", True)
         self.include_rrna = user_params.get("include_rrna", True)
         self._set_extract_fun()
+        # Per-GenBank-file parse/extract wall time, keyed by filename
+        self.record_timings: List[Dict[str, Any]] = []
 
     def _set_extract_fun(self):
         if self.plastid_data.mode == "cds":
@@ -69,9 +72,10 @@ class ExtractAndCollect:
         # Step 0. Extract first genome in list for feature ordering
         if self.plastid_data.order == "seq":
             first_genome = self.plastid_data.files.pop(0)
-            nuc_dict, prot_dict = self._extract_recs([first_genome])
+            nuc_dict, prot_dict, record_timings = self._extract_recs([first_genome])
             self.plastid_data.add_nucleotides(nuc_dict)
             self.plastid_data.add_proteins(prot_dict)
+            self.record_timings.extend(record_timings)
 
         # Step 1. Create the data for each worker
         file_lists = split_list(self.plastid_data.files, self.num_threads * 2)
@@ -83,21 +87,38 @@ class ExtractAndCollect:
                 executor.submit(self._extract_recs, file_list) for file_list in file_lists
             ]
             for future in as_completed(future_to_recs):
-                nuc_dict, prot_dict = future.result()
+                nuc_dict, prot_dict, record_timings = future.result()
                 self.plastid_data.add_nucleotides(nuc_dict)
                 self.plastid_data.add_proteins(prot_dict)
+                self.record_timings.extend(record_timings)
 
         # Step 3. Stop execution if no nucleotides were extracted
         if not self.plastid_data.nucleotides.items():
             log.critical(f"No items in main dictionary: {self.out_dir}")
             raise Exception()
 
-    def _extract_recs(self, files: List[str]) -> Tuple[PlastidDict, Optional[PlastidDict]]:
+    def _extract_recs(
+        self, files: List[str]
+    ) -> Tuple[PlastidDict, Optional[PlastidDict], List[Dict[str, Any]]]:
+        record_timings: List[Dict[str, Any]] = []
+
         def extract_rec(file: str):
             try:
                 log.info(f" parsing {os.path.basename(file)}")
+                parse_start = time.perf_counter()
                 record = SeqIO.read(file, "genbank")
+                parse_seconds = time.perf_counter() - parse_start
+
+                extract_start = time.perf_counter()
                 extract_fun(record)
+                extract_seconds = time.perf_counter() - extract_start
+
+                record_timings.append({
+                    "file": os.path.basename(file),
+                    "parse_seconds": parse_seconds,
+                    "extract_seconds": extract_seconds,
+                    "pid": os.getpid(),
+                })
             except Exception as e:
                 log.error(" %r generated an exception: %s" % (os.path.basename(file), e))
 
@@ -116,7 +137,7 @@ class ExtractAndCollect:
         # extract the annotations and collect them in the plastid dictionaries
         for f in files:
             extract_rec(f)
-        return nuc_dict, prot_dict
+        return nuc_dict, prot_dict, record_timings
 
     def _extract_cds(self, rec: SeqRecord, nuc_dict: PlastidDict, protein_dict: PlastidDict):
         """

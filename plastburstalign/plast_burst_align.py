@@ -2,7 +2,7 @@ import json
 import os
 import time
 from datetime import datetime, timezone
-from typing import Optional, Any, Dict
+from typing import Optional, Any, Dict, List
 
 # Package imports
 from .user_parameters import UserParameters
@@ -42,17 +42,18 @@ class PlastBurstAlign:
         """
         run_start = time.perf_counter()
         extractor = ExtractAndCollect(self.plastid_data, self.user_params)
-        extractor.extract()
+        self._time_stage("extract", extractor.extract)
+        self._write_record_timings(extractor.record_timings)
 
         cleaner = DataCleaning(self.plastid_data, self.user_params)
-        cleaner.clean()
+        self._time_stage("clean", cleaner.clean)
 
         aligncoord = AlignmentCoordination(self.plastid_data, self.user_params)
-        aligncoord.save_unaligned()
+        self._time_stage("save_unaligned", aligncoord.save_unaligned)
         self._time_stage("align", aligncoord.perform_MSA)
-        aligncoord.convert_all_MSAs()
+        self._time_stage("convert", aligncoord.convert_all_MSAs)
         if self.user_params.get("concat"):
-            aligncoord.concat_MSAs()
+            self._time_stage("concat", aligncoord.concat_MSAs)
 
         self.regions_attempted = len(self.plastid_data.nucleotides)
         self.regions_aligned = len(aligncoord.region_aligned_ok)
@@ -89,6 +90,7 @@ class PlastBurstAlign:
             "alignment_tool": self.user_params.get("alignment_tool"),
             "total_seconds": total_seconds,
             "alignment_seconds": self.stage_seconds.get("align"),
+            "stage_seconds": dict(self.stage_seconds),
             "regions_attempted": self.regions_attempted,
             "regions_aligned": self.regions_aligned,
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -99,3 +101,18 @@ class PlastBurstAlign:
                 json.dump(summary, fh, indent=2)
         except OSError as e:
             log.warning(f"Unable to write timing summary: {e}")
+
+    def _write_record_timings(self, record_timings: List[Dict[str, Any]]):
+        """
+        Write per-GenBank-file parse/extract wall time, so a slow `extract` stage can be
+        attributed to specific records 
+        """
+        out_dir = self.user_params.get("out_dir")
+        if not out_dir or not record_timings:
+            return
+        try:
+            os.makedirs(out_dir, exist_ok=True)
+            with open(os.path.join(out_dir, "extract_record_timings.json"), "w") as fh:
+                json.dump(record_timings, fh, indent=2)
+        except OSError as e:
+            log.warning(f"Unable to write extract record timings: {e}")

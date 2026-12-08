@@ -1,6 +1,6 @@
 """Collect core benchmark metrics from run outputs into one CSV.
 
-Usage: python collect_results.py [--results-dir results] [--logs-dir logs]
+Usage: python collect_results.py [--results-dir results] [--logs-dir logs] [--out runs/sweep_runs.csv]
 """
 
 import argparse
@@ -55,6 +55,34 @@ def parse_time_v(err_path: Path) -> Dict[str, Any]:
     return result
 
 
+def parse_scratch_diagnostics(out_path: Path) -> Dict[str, Any]:
+    """
+    Pull the node-sharing diagnostics plastburstalign_sbatch.sh logs to stdout:
+    the scratch directory's filesystem type (confirms $TMPDIR is real local disk, not
+    still network-backed) and how many job steps Slurm had running on that node at the
+    time (co-tenant jobs competing for its remaining CPU cores). Both are None if the
+    run predates this logging or the .out file is missing.
+    """
+    result: Dict[str, Any] = {
+        "scratch_filesystem": None,
+        "cotenant_jobs_on_node": None,
+    }
+    if not out_path.exists():
+        return result
+
+    text = out_path.read_text(errors="replace")
+
+    m = re.search(r"filesystem=(\S+)", text)
+    if m:
+        result["scratch_filesystem"] = m.group(1)
+
+    m = re.search(r"cotenant_jobs_on_node=(\d+)", text)
+    if m:
+        result["cotenant_jobs_on_node"] = int(m.group(1))
+
+    return result
+
+
 def load_json(path: Path) -> Optional[Dict[str, Any]]:
     """Read a JSON file, returning None if it is missing or malformed."""
     if not path.exists():
@@ -75,6 +103,7 @@ def collect_run(run_dir: Path, logs_dir: Path) -> Optional[Dict[str, Any]]:
     timing = load_json(run_dir / "timing_summary.json")
     meta = load_json(run_dir / "run_meta.json") or {}
     timed = parse_time_v(logs_dir / f"{run_dir.name}.err")
+    scratch_diag = parse_scratch_diagnostics(logs_dir / f"{run_dir.name}.out")
 
     row: Dict[str, Any] = {
         "run_id": run_dir.name,
@@ -91,6 +120,7 @@ def collect_run(run_dir: Path, logs_dir: Path) -> Optional[Dict[str, Any]]:
         "slurm_job_id": meta.get("slurm_job_id"),
     }
     row.update(timed)
+    row.update(scratch_diag)
 
     # A run with no timing_summary.json never reached the end of execute(). That is the
     # single clearest signal of a job that died, so it is recorded rather than inferred.
@@ -106,6 +136,8 @@ def collect_run(run_dir: Path, logs_dir: Path) -> Optional[Dict[str, Any]]:
     row["total_seconds"] = timed.get("wall_seconds") or timing.get("total_seconds")
     row["pipeline_seconds"] = timing.get("total_seconds")
     row["alignment_seconds"] = timing.get("alignment_seconds")
+    for stage_name, stage_wall in (timing.get("stage_seconds") or {}).items():
+        row[f"stage_{stage_name}_wall"] = stage_wall
     row["regions_attempted"] = timing.get("regions_attempted")
     row["regions_aligned"] = timing.get("regions_aligned")
 
@@ -187,7 +219,8 @@ def main() -> None:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--results-dir", type=Path, default=Path("results"))
     parser.add_argument("--logs-dir", type=Path, default=Path("logs"))
-    parser.add_argument("--out-dir", type=Path, default=Path("."))
+    parser.add_argument("--out", type=Path, default=Path("runs.csv"),
+                        help="path to write the CSV to, e.g. runs/sweep_runs.csv")
     args = parser.parse_args()
 
     if not args.results_dir.is_dir():
@@ -206,8 +239,8 @@ def main() -> None:
         return
 
     print(f"Found {len(run_rows)} runs.")
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    write_csv(args.out_dir / "runs.csv", run_rows)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    write_csv(args.out, run_rows)
     summarise(run_rows)
 
 

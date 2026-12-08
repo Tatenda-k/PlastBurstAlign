@@ -16,7 +16,7 @@ from Bio.SeqRecord import SeqRecord
 from Bio.Align import MultipleSeqAlignment
 from Bio.Data.CodonTable import ambiguous_generic_by_id
 from Bio.Seq import Seq
-from .helpers import split_list
+from .helpers import split_list, deal_list
 from .logging_ops import Logger, logger as log
 from .seqfeature_ops import PlastidData
 from .alignment_tools import get_alignment_tool
@@ -77,6 +77,21 @@ class AlignmentCoordination:
             self.aligner = get_alignment_tool("mafft", user_params, None)
         
 
+    def _region_cost(self, feat_name: str) -> int:
+        """
+        Cheap proxy for how expensive a region's alignment is likely to be, based on the summed length of its sequences.
+
+        Progressive aligners scale with both the number of sequences and their length, so the
+        summed sequence length of a region (number of sequences times their average length)
+        is a reasonable stand-in for relative runtime without needing to run the aligner itself.
+        """
+        records = self.plastid_data.nucleotides.get(feat_name) or []
+        return sum(len(rec.seq) for rec in records)
+
+    def _sort_by_cost_desc(self, feat_names) -> List[str]:
+        """Order region names by descending `_region_cost`, for longest-task-first scheduling."""
+        return sorted(feat_names, key=self._region_cost, reverse=True)
+
     def save_unaligned(self):
         """
         For each region in the plastid data, an unaligned nucleotide matrix of sequences is saved to file.
@@ -89,9 +104,11 @@ class AlignmentCoordination:
         # num_workers = 1  # multiprocessing can cause issues on some platforms, so default to single-threaded for now
         mp_context = multiprocessing.get_context()  # same on all platforms
         
-        # Prepare arguments for each region
+        # Prepare arguments for each region, heaviest first (see `_region_cost`) so that slow
+        # regions start as early as possible and run alongside the smaller ones rather than
+        # trailing at the end of the batch.
         args_list = []
-        for feat_name in self.plastid_data.nucleotides.keys():
+        for feat_name in self._sort_by_cost_desc(self.plastid_data.nucleotides.keys()):
             nuc_data = self.plastid_data.nucleotides.get(feat_name)
             prot_data = self.plastid_data.proteins.get(feat_name) if self.plastid_data.mode.collects_proteins() else None
             args_list.append((feat_name, nuc_data, prot_data, self.user_params.get("out_dir"), self.plastid_data.mode.collects_proteins()))
@@ -157,7 +174,7 @@ class AlignmentCoordination:
             with ThreadPoolExecutor(max_workers=num_workers) as executor:
                 future_to_alignment = {
                     executor.submit(single_nuc_MSA, feat_name): feat_name
-                    for feat_name in self.plastid_data.nucleotides.keys()
+                    for feat_name in self._sort_by_cost_desc(self.plastid_data.nucleotides.keys())
                 }
                 for future in as_completed(future_to_alignment):
                     k = future_to_alignment[future]
@@ -222,7 +239,7 @@ class AlignmentCoordination:
         with ThreadPoolExecutor(max_workers=num_workers) as executor:
             future_to_alignment = {
                 executor.submit(single_prot_MSA, feat_name): feat_name
-                for feat_name in self.plastid_data.nucleotides.keys()
+                for feat_name in self._sort_by_cost_desc(self.plastid_data.nucleotides.keys())
             }
             for future in as_completed(future_to_alignment):
                 k = future_to_alignment[future]
@@ -255,7 +272,12 @@ class AlignmentCoordination:
         log.info(
             f"converting all successful alignments to NEXUS format using {self.user_params.get('num_threads')} threads"
         )
-        msa_lists = split_list(list(self.plastid_data.nucleotides.keys()), self.user_params.get("num_threads") * 2)
+        # Deal (not slice) the cost-sorted region list across chunks: a contiguous slice of a
+        # sorted list would put all the heavy regions in the first chunk(s) and leave the last
+        # worker(s) with only cheap ones, recreating the same tail-latency problem we're trying
+        # to avoid. Dealing round-robin spreads heavy regions evenly across every chunk instead.
+        sorted_feat_names = self._sort_by_cost_desc(self.plastid_data.nucleotides.keys())
+        msa_lists = deal_list(sorted_feat_names, self.user_params.get("num_threads") * 2)
         # Use ThreadPoolExecutor for I/O-bound file conversions
         num_workers = self.user_params.get("num_threads")
         # num_workers = 1  # multiprocessing can cause issues on some platforms, so default to single-threaded for now
