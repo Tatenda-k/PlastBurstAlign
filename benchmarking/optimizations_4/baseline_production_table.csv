@@ -1,0 +1,5 @@
+mode,metric,n_before,n_after,before_median_s,after_median_s,pct_change
+cds,Alignment-stage time (s),5,5,104.0,73.6,-29.2
+cds,Total wall-clock time (s),5,5,110.2,102.8,-6.7
+igs,Alignment-stage time (s),3,4,194.2,152.0,-21.7
+igs,Total wall-clock time (s),3,4,197.5,227.8,15.3
